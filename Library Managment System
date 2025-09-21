@@ -1,0 +1,66 @@
+import datetime
+
+books = []
+members = []
+transactions = []
+
+def add_book():
+    book_id = input("Enter Book ID: ")
+    title = input("Enter Title: ")
+    author = input("Enter Author: ")
+    copies = int(input("Enter Number of Copies: "))
+    books.append({"id": book_id, "title": title, "author": author, "copies": copies})
+    print("✅ Book added successfully!")
+
+def view_books():
+    print("\n--- Book List ---")
+    for b in books:
+        print(f"{b['id']} - {b['title']} by {b['author']} (Available: {b['copies']})")
+
+def issue_book():
+    member = input("Enter Member Name: ")
+    book_id = input("Enter Book ID: ")
+    for b in books:
+        if b["id"] == book_id and b["copies"] > 0:
+            b["copies"] -= 1
+            transactions.append({"member": member, "book": b["title"], "date": datetime.date.today()})
+            print(f"📖 Book '{b['title']}' issued to {member}")
+            return
+    print("❌ Book not available")
+
+def return_book():
+    member = input("Enter Member Name: ")
+    book_name = input("Enter Book Title: ")
+    for t in transactions:
+        if t["member"] == member and t["book"] == book_name:
+            for b in books:
+                if b["title"] == book_name:
+                    b["copies"] += 1
+            transactions.remove(t)
+            print(f"✅ {member} returned '{book_name}'")
+            return
+    print("❌ No such record found")
+
+def menu():
+    while True:
+        print("\n📚 Library Menu")
+        print("1. Add Book")
+        print("2. View Books")
+        print("3. Issue Book")
+        print("4. Return Book")
+        print("5. Exit")
+        choice = input("Enter choice: ")
+        if choice == "1":
+            add_book()
+        elif choice == "2":
+            view_books()
+        elif choice == "3":
+            issue_book()
+        elif choice == "4":
+            return_book()
+        elif choice == "5":
+            break
+        else:
+            print("❌ Invalid choice")
+
+menu()
